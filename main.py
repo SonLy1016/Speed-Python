@@ -276,7 +276,7 @@ def quiz(state: State) -> Page:
         # Drafter's Timer uses milliseconds.
         # 30000 milliseconds equals 30 seconds.
         # Leaving this page stops its timer.
-        content.append(Timer(30000, "time_up"))
+        content.append(Timer(15000, "time_up"))
 
         content.append(
             SelectBox("answer", current.choices)
