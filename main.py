@@ -82,6 +82,24 @@ PRINT_QUESTIONS = [
         "What is printed by print(2 + 3)?",
         ["2 + 3", "23", "5", "Nothing"],
         "5"
+    ),
+    Question(
+        "Print Statements",
+        "How do you get Hello World to print?",
+        ["show('Hello World')", "print('Hello World')", "display('Hello World')", "say('Hello World')"],
+        "print('Hello World')"
+    ),
+    Question(
+        "Print Statements",
+        "What is printed by print('2' + '3')?",
+        ["5", "23", "2 + 3", "Error"],
+        "23"
+    ),
+    Question(
+        "Print Statements",
+        "What is printed by print(4 * 2)?",
+        ["6", "42", "8", "4"],
+        "8"
     )
 ]
 
@@ -103,6 +121,18 @@ IF_QUESTIONS = [
         "What keyword provides an alternative branch?",
         ["otherwise", "else", "other", "instead"],
         "else"
+    ),
+    Question(
+        "If Statements",
+        "Which operator checks if two values are equal?",
+        ["=", "==", "!=", ">="],
+        "=="
+    ),
+    Question(
+        "If Statements",
+        "Which keyword checks another condition?",
+        ["else", "elif", "then", "repeat"],
+        "elif"
     )
 ]
 
