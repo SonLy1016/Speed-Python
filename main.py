@@ -136,6 +136,34 @@ IF_QUESTIONS = [
     )
 ]
 
+VARIABLE_QUESTIONS = [
+    Question(
+        "Variables",
+        "Which correctly makes a variable?",
+        ["x = 5", "5 = x", "x == 5", "variable is 5"],
+        "x = 5"
+    ),
+    Question(
+        "Variables",
+        "What is x after x = 10?",
+        ["0", "5", "10", "x"],
+        "10"
+    ),
+    Question(
+        "Variables",
+        "Which is a good variable name?"
+        ["mY ScOrE", "my score", "my_score", "my-score"],
+        "my_score"
+    ),
+    Question(
+        "Variables",
+        "What does x += 2 do?"
+        ["Sets x to 2", "Adds 2 to x",
+         "Subtracts 2 from x", "Deletes x"],
+        "Adds 2 to x"
+    )
+]
+
 
 # HELPER FUNCTIONS
 
