@@ -161,6 +161,45 @@ VARIABLE_QUESTIONS = [
         ["Sets x to 2", "Adds 2 to x",
          "Subtracts 2 from x", "Deletes x"],
         "Adds 2 to x"
+    ),
+    Question(
+        "Variables",
+        "If x = 5 and x = x + 3, what is x?",
+        ["5", "3", "8", "15"],
+        "8"
+    )
+]
+
+FOR_QUESTIONS = [
+    Question(
+        "For Loops",
+        "Which keyword begins a for loop?",
+        ["loop", "repeat", "for", "while"],
+        "for"
+    ),
+    Question(
+        "For Loops",
+        "How many times does range(5) loop?",
+        ["4", "5", "6", "0"],
+        "5"
+    ),
+    Question(
+        "For Loops",
+        "What is the first number in range(4)?",
+        ["0", "1", "4", "-1"],
+        "0"
+    ),
+    Question(
+        "For Loops",
+        "What is the last number in range(5)?",
+        ["5", "6", "4", "0"],
+        "4"
+    ),
+    Question(
+        "For Loops",
+        "Which keyword immediately exits a loop?",
+        ["stop", "exit", "continue", "break"],
+        "break"
     )
 ]
 
