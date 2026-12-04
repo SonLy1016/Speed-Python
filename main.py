@@ -316,6 +316,8 @@ def start_quiz(state: State,
                if_statements: bool = False,
                variables: bool = False,
                for_loops: bool = False) -> Page:
+    """Start a new quiz using the selected topics."""
+    questions = []
 
     if print_statements:
         questions.extend(PRINT_QUESTIONS)
@@ -345,7 +347,6 @@ def start_quiz(state: State,
     state.answers = []
 
     return quiz(state)
-
 
 # PAGE 3: QUIZ
 
