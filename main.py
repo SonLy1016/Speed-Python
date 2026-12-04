@@ -324,10 +324,10 @@ def start_quiz(state: State,
         questions.extend(IF_QUESTIONS)
 
     if variables:
-    questions.extend(VARIABLE_QUESTIONS)
+        questions.extend(VARIABLE_QUESTIONS)
 
     if for_loops:
-    questions.extend(FOR_QUESTIONS)
+        questions.extend(FOR_QUESTIONS)
 
     if len(questions) == 0:
         return Page(state, [
