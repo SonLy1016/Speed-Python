@@ -514,7 +514,7 @@ assert_equal(
     count_topic_questions(
         PRINT_QUESTIONS, "Print Statements"
     ),
-    3
+    5
 )
 
 assert_equal(
@@ -645,7 +645,7 @@ assert_equal(
     PRINT_QUESTIONS + IF_QUESTIONS
 )
 
-assert_equal(len(both_page.state.questions), 6)
+assert_equal(len(both_page.state.questions), 10)
 
 
 # TEST 10: Quiz page route
@@ -658,13 +658,13 @@ assert_equal(
     quiz(quiz_state),
     Page(quiz_state, [
         Header("Score: 0"),
-        Header("Question 1 of 3", 3),
+        Header("Question 1 of 5", 3),
         Div(
             Header("Print Statements", 3),
             Text("What does print('Hello') do?"),
             classes=["question-box"]
         ),
-        Timer(30000, "time_up"),
+        Timer(15000, "time_up"),
         SelectBox("answer", PRINT_QUESTIONS[0].choices),
         Button("Submit", "submit_answer")
     ])
@@ -836,7 +836,7 @@ assert_equal(
 
 finished_state = State(
     PRINT_QUESTIONS, 4, 35, 4,
-    True, "8", [10, 30],
+    True, "23", [10, 30],
     [True, True, False, True, True]
 )
 
@@ -880,14 +880,6 @@ assert_equal(
         "6 points"
     ]
 )
-
-CheckBox("variables", False),
-"Variables",
-LineBreak(),
-
-CheckBox("for_loops", False),
-"For Loops",
-LineBreak(),
 
 # START THE GAME
 # This must remain below all the tests.
