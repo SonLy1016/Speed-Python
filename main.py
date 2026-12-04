@@ -303,9 +303,19 @@ def select_lessons(state: State) -> Page:
         CheckBox("print_statements", False),
         "Print Statements",
         LineBreak(),
+
         CheckBox("if_statements", False),
         "If Statements",
         LineBreak(),
+
+        CheckBox("variables", False),
+        "Variables",
+        LineBreak(),
+
+        CheckBox("for_loops", False),
+        "For Loops",
+        LineBreak(),
+
         Button("START", "start_quiz")
     ])
 
