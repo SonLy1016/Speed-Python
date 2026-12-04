@@ -277,7 +277,7 @@ def index(state: State) -> Page:
             classes=["game-title"]
         ),
         Div(
-            Button("Continue", "select_lessons"),
+            Button("Continue", "choose_lessons"),
             classes=["center"]
         ),
         Div(
@@ -291,7 +291,7 @@ def index(state: State) -> Page:
 # PAGE 2: LESSON SELECTION
 
 @route
-def select_lessons(state: State) -> Page:
+def choose_lessons(state: State) -> Page:
     """Allow the player to choose Python topics."""
     return Page(state, [
         Div(
@@ -344,7 +344,7 @@ def start_quiz(state: State,
     if len(questions) == 0:
         return Page(state, [
             Header("Please select at least one lesson."),
-            Button("Back", "select_lessons")
+            Button("Back", "choose_lessons")
         ])
 
     # Reset the quiz without deleting previous high scores.
@@ -485,7 +485,7 @@ def results(state: State) -> Page:
         Header("Total Points: " + str(state.score), 2),
         Header("Topic Results", 3),
         BulletedList(topic_results),
-        Button("Choose Lessons", "select_lessons"),
+        Button("Choose Lessons", "choose_lessons"),
         Button("View Scoreboard", "scoreboard")
     ])
 
@@ -500,7 +500,7 @@ def scoreboard(state: State) -> Page:
     return Page(state, [
         Header("Scoreboard"),
         NumberedList(top_scores),
-        Button("Play Again?", "select_lessons")
+        Button("Play Again?", "choose_lessons")
     ])
 
 
@@ -553,7 +553,7 @@ assert_equal(
             classes=["game-title"]
         ),
         Div(
-            Button("Continue", "select_lessons"),
+            Button("Continue", "choose_lessons"),
             classes=["center"]
         ),
         Div(
@@ -570,7 +570,7 @@ assert_equal(
 lesson_state = State([], 0, 0, 0, False, "", [], [])
 
 assert_equal(
-    select_lessons(lesson_state),
+    choose_lessons(lesson_state),
     Page(lesson_state, [
         Div(
             Header(
@@ -608,7 +608,7 @@ assert_equal(
     start_quiz(empty_state, False, False),
     Page(empty_state, [
         Header("Please select at least one lesson."),
-        Button("Back", "select_lessons")
+        Button("Back", "choose_lessons")
     ])
 )
 
@@ -826,7 +826,7 @@ assert_equal(
         BulletedList([
             "Print Statements: 3/5 correct"
         ]),
-        Button("Choose Lessons", "select_lessons"),
+        Button("Choose Lessons", "choose_lessons"),
         Button("View Scoreboard", "scoreboard")
     ])
 )
@@ -861,7 +861,7 @@ assert_equal(
             "20 points",
             "10 points"
         ]),
-        Button("Play Again?", "select_lessons")
+        Button("Play Again?", "choose_lessons")
     ])
 )
 
