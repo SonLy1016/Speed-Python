@@ -95,12 +95,6 @@ PRINT_QUESTIONS = [
         ["5", "23", "2 + 3", "Error"],
         "23"
     ),
-    Question(
-        "Print Statements",
-        "What is printed by print(4 * 2)?",
-        ["6", "42", "8", "4"],
-        "8"
-    )
 ]
 
 IF_QUESTIONS = [
@@ -151,13 +145,13 @@ VARIABLE_QUESTIONS = [
     ),
     Question(
         "Variables",
-        "Which is a good variable name?"
+        "Which is a good variable name?",
         ["mY ScOrE", "my score", "my_score", "my-score"],
         "my_score"
     ),
     Question(
         "Variables",
-        "What does x += 2 do?"
+        "What does x += 2 do?",
         ["Sets x to 2", "Adds 2 to x",
          "Subtracts 2 from x", "Deletes x"],
         "Adds 2 to x"
@@ -252,7 +246,7 @@ def make_topic_results(state: State) -> list[str]:
     """Build results for each topic included in the quiz."""
     summaries = []
 
-    topics = ["Print Statements", "If Statements"]
+    topics = ["Print Statements", "If Statements", "Variables", "For Loops"]
 
     for topic in topics:
         if count_topic_questions(state.questions, topic) > 0:
@@ -319,15 +313,21 @@ def select_lessons(state: State) -> Page:
 @route
 def start_quiz(state: State,
                print_statements: bool = False,
-               if_statements: bool = False) -> Page:
-    """Start a new quiz using the selected topics."""
-    questions = []
+               if_statements: bool = False,
+               variables: bool = False,
+               for_loops: bool = False) -> Page:
 
     if print_statements:
         questions.extend(PRINT_QUESTIONS)
 
     if if_statements:
         questions.extend(IF_QUESTIONS)
+
+    if variables:
+    questions.extend(VARIABLE_QUESTIONS)
+
+    if for_loops:
+    questions.extend(FOR_QUESTIONS)
 
     if len(questions) == 0:
         return Page(state, [
@@ -573,6 +573,17 @@ assert_equal(
         CheckBox("if_statements", False),
         "If Statements",
         LineBreak(),
+
+        # New Variables topic
+        CheckBox("variables", False),
+        "Variables",
+        LineBreak(),
+
+        # New For Loops topic
+        CheckBox("for_loops", False),
+        "For Loops",
+        LineBreak(),
+
         Button("START", "start_quiz")
     ])
 )
@@ -747,18 +758,20 @@ assert_equal(two_correct.answers, [True, True])
 
 topic_state = State(
     PRINT_QUESTIONS + IF_QUESTIONS,
-    6, 15, 3, False, "",
-    [], [True, False, True, False, True, False]
+    10, 40, 6, False, "",
+    [],
+    [True, False, True, False, True,
+     False, True, False, True, True]
 )
 
 assert_equal(
     count_topic_correct(topic_state, "Print Statements"),
-    2
+    3
 )
 
 assert_equal(
     count_topic_correct(topic_state, "If Statements"),
-    1
+    3
 )
 
 
@@ -766,19 +779,19 @@ assert_equal(
 
 assert_equal(
     topic_summary(topic_state, "Print Statements"),
-    "Print Statements: 2/3 correct"
+    "Print Statements: 3/5 correct"
 )
 
 assert_equal(
     topic_summary(topic_state, "If Statements"),
-    "If Statements: 1/3 correct"
+    "If Statements: 3/5 correct"
 )
 
 assert_equal(
     make_topic_results(topic_state),
     [
-        "Print Statements: 2/3 correct",
-        "If Statements: 1/3 correct"
+        "Print Statements: 3/5 correct",
+        "If Statements: 3/5 correct"
     ]
 )
 
@@ -786,20 +799,21 @@ assert_equal(
 # TEST 20: Results page route
 
 results_state = State(
-    PRINT_QUESTIONS, 3, 15, 2,
-    False, "", [15], [True, False, True]
+    PRINT_QUESTIONS, 5, 20, 3,
+    False, "", [20],
+    [True, False, True, False, True]
 )
 
 assert_equal(
     results(results_state),
     Page(results_state, [
         Header("Overall Results"),
-        Header("2/3", 2),
-        Header("66.7%", 2),
-        Header("Total Points: 15", 2),
+        Header("3/5", 2),
+        Header("60.0%", 2),
+        Header("Total Points: 20", 2),
         Header("Topic Results", 3),
         BulletedList([
-            "Print Statements: 2/3 correct"
+            "Print Statements: 3/5 correct"
         ]),
         Button("Choose Lessons", "select_lessons"),
         Button("View Scoreboard", "scoreboard")
@@ -810,15 +824,15 @@ assert_equal(
 # TEST 21: Finishing the quiz saves the score
 
 finished_state = State(
-    PRINT_QUESTIONS, 2, 20, 2,
-    True, "5", [10, 30], [True, True, False]
+    PRINT_QUESTIONS, 4, 35, 4,
+    True, "8", [10, 30],
+    [True, True, False, True, True]
 )
 
 finished_page = next_question(finished_state)
 
-assert_equal(finished_page.state.question_number, 3)
-assert_equal(finished_page.state.scores, [30, 20, 10])
-
+assert_equal(finished_page.state.question_number, 5)
+assert_equal(finished_page.state.scores, [35, 30, 10])
 
 # TEST 22: Scoreboard route
 
@@ -856,6 +870,13 @@ assert_equal(
     ]
 )
 
+CheckBox("variables", False),
+"Variables",
+LineBreak(),
+
+CheckBox("for_loops", False),
+"For Loops",
+LineBreak(),
 
 # START THE GAME
 # This must remain below all the tests.
